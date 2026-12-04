@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Fichiers générés
+dist/
+.angular/
+coverage/
+
+# Fichiers locaux et sensibles
+.env
+.env.*
+!.env.example
+
+# Journaux
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
