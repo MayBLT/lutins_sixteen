@@ -1,0 +1,264 @@
+.gallery-page {
+  min-height: 80vh;
+  padding: 60px 20px 80px;
+}
+
+.gallery-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  color: var(--color-brown);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.gallery-heading h1 {
+  margin: 15px 0;
+  color: var(--color-text);
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.gallery-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+.upload-section {
+  padding: 35px 20px;
+  border: 1px dashed var(--color-gold);
+  border-radius: 18px;
+  background: rgba(232, 223, 208, 0.3);
+  text-align: center;
+}
+
+.upload-icon {
+  color: var(--color-gold);
+  font-size: 35px;
+}
+
+.upload-section h2,
+.photos-heading h2 {
+  color: var(--color-text);
+  font-family: Georgia, serif;
+}
+
+.upload-section p {
+  margin: 10px 0 22px;
+  color: var(--color-text);
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 25px;
+  background: var(--color-brown);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.upload-button:hover {
+  background: var(--color-gold);
+  transform: translateY(-2px);
+}
+
+.photos-section {
+  margin-top: 55px;
+}
+
+.photos-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.photo-count {
+  color: var(--color-brown);
+  font-size: 14px;
+}
+
+.empty-gallery {
+  padding: 45px 20px;
+  border: 1px solid var(--color-beige);
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.empty-gallery span {
+  color: var(--color-gold);
+  font-size: 30px;
+}
+
+.empty-gallery p {
+  margin-top: 12px;
+  color: var(--color-text);
+}
+
+@media (max-width: 600px) {
+  .gallery-page {
+    padding: 40px 15px 60px;
+  }
+
+  .photos-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+/* Grille des photos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.photo-card {
+  overflow: hidden;
+  border: 1px solid var(--color-beige);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(80, 60, 35, 0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(80, 60, 35, 0.12);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.photo-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+}
+
+.photo-card-footer span {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid #e8b8b8;
+  border-radius: 20px;
+  background: white;
+  color: #a33b3b;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.delete-button:hover {
+  background: #fff1f1;
+}
+
+/* Messages de confirmation et d'erreur */
+.error-message,
+.success-message {
+  margin: 20px 0;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-message {
+  border: 1px solid #e8b8b8;
+  background: #fff1f1;
+  color: #a33b3b;
+}
+
+.success-message {
+  border: 1px solid #c5ddc5;
+  background: #f0f8ef;
+  color: #477447;
+}
+
+.upload-hint {
+  margin-top: 15px !important;
+  color: #8a806f !important;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card img {
+    height: 250px;
+  }
+}
+
+/* Badge des photos originales de Sixteen */
+.protected-label {
+  flex-shrink: 0;
+  color: var(--color-brown);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Choix de visibilité */
+.visibility-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.visibility-choice label {
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.visibility-choice select {
+  width: min(100%, 350px);
+  padding: 11px 14px;
+  border: 1px solid var(--color-gold);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+/* Indicateur de visibilité des photos */
+.visibility-label {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.public-label {
+  color: #477447;
+}
+
+.private-label {
+  color: var(--color-brown);
+}

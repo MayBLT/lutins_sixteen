@@ -1,0 +1,139 @@
+
+/* Structure générale */
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #514638;
+}
+
+/* En-tête et navigation */
+.site-header {
+  min-height: 85px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #fffdf9;
+  border-bottom: 1px solid #eee6d9;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #806b4a;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  color: #b49a70;
+  font-size: 25px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-nav a,
+.account-link {
+  color: #71634f;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.account-link:hover {
+  color: #b49a70;
+}
+
+.account-link {
+  padding: 11px 20px;
+  border: 1px solid #d6c3a0;
+  border-radius: 25px;
+}
+
+/* Pied de page */
+.site-footer {
+  margin-top: auto;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #eee6d9;
+  color: #806b4a;
+  font-size: 12px;
+}
+
+/* Adaptation aux petits écrans */
+/* Adaptation aux tablettes */
+@media (max-width: 850px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 18px 5%;
+  }
+
+  .brand {
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 25px;
+  }
+
+  .account-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+/* Adaptation aux smartphones */
+@media (max-width: 550px) {
+  .site-header {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 16px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .main-nav {
+    gap: 15px 20px;
+  }
+
+  .main-nav a,
+  .account-link {
+    font-size: 13px;
+  }
+
+  .account-area {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 15px;
+  }
+}

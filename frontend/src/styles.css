@@ -1,1 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Palette générale du site */
+:root {
+  --color-background: #f8f5ef;
+  --color-beige: #e8dfd0;
+  --color-gold-light: #d6c3a0;
+  --color-gold: #b49a70;
+  --color-brown: #806b4a;
+  --color-text: #514638;
+}
+
+/* Réinitialisation des styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-brown);
+}

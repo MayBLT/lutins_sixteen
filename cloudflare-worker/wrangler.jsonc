@@ -1,0 +1,26 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "semaine-lutins",
+  "workers_dev": true,
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "semaine-lutins",
+      "database_id": "18352974-838c-4c74-9d38-13c4f6933892",
+      "remote": true
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "PHOTOS",
+      "id": "cf1027aa6a8e4bd1a5192b82732fb822",
+      "remote": true
+    }
+  ]
+}

@@ -17,3 +17,6 @@ coverage/
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+# Photos téléversées par les utilisateurs
+/backend/uploads/

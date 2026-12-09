@@ -1,0 +1,174 @@
+
+<section class="puzzle-page">
+
+  <div class="puzzle-heading">
+    <span class="eyebrow">✧ Un nouveau défi pour Sixteen ✧</span>
+    <h1>Le Puzzle</h1>
+    <p>Remets les pièces dans le bon ordre pour reconstituer la photo !</p>
+  </div>
+
+  @if (currentScreen === 'selection') {
+
+    <div class="selection-screen">
+
+      <div class="selection-heading">
+        <h2>Choisis ta photo</h2>
+        <p>Sélectionne le souvenir que tu souhaites reconstituer.</p>
+      </div>
+
+      <div class="photo-selection-grid">
+  @for (photo of availablePhotos; track photo; let i = $index) {
+    <button
+      class="photo-option"
+      [class.selected]="selectedImage === photo"
+      (click)="selectedImage = photo"
+      [attr.aria-label]="'Choisir la photo ' + (i + 1)"
+    >
+      <img
+        [src]="photo"
+        [alt]="'Photo de Sixteen ' + (i + 1)"
+        (load)="registerPhotoDimensions(photo, $event)"
+      />
+
+      @if (selectedImage === photo) {
+        <span class="selected-indicator">✓</span>
+      }
+    </button>
+  }
+</div>
+
+      <div class="puzzle-controls">
+
+        <div class="control-group">
+          <label for="difficulty-choice">Difficulté</label>
+          <select
+            id="difficulty-choice"
+            [(ngModel)]="gridSize"
+          >
+            <option [ngValue]="3">Facile</option>
+            <option [ngValue]="4">Moyen</option>
+            <option [ngValue]="5">Difficile</option>
+          </select>
+        </div>
+
+        <button
+          class="new-game-button"
+          (click)="startGame()"
+          [disabled]="!selectedPhotoIsReady"
+        >
+          Commencer le puzzle →
+        </button>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="game-screen">
+
+      <div class="puzzle-controls">
+        <div class="control-group">
+          <label for="game-difficulty">Difficulté</label>
+          <select
+            id="game-difficulty"
+            [(ngModel)]="gridSize"
+            (change)="startGame()"
+          >
+            <option [ngValue]="3">Facile</option>
+            <option [ngValue]="4">Moyen</option>
+            <option [ngValue]="5">Difficile</option>
+          </select>
+        </div>
+
+        <button
+          class="new-game-button"
+          (click)="backToSelection()"
+        >
+          Changer de photo
+        </button>
+      </div>
+
+      <div class="puzzle-stats">
+
+        <div class="stat-card">
+          <span class="stat-label">Déplacements</span>
+          <strong>{{ moves }}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Temps</span>
+          <strong>{{ formattedTime }}</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Pièces</span>
+          <strong>{{ totalPieces }}</strong>
+        </div>
+
+      </div>
+
+      <div
+  class="puzzle-grid"
+  [style.grid-template-columns]="'repeat(' + columns + ', 1fr)'"
+  [style.grid-template-rows]="'repeat(' + rows + ', 1fr)'"
+  [style.aspect-ratio]="puzzleAspectRatio"
+  [style.--puzzle-ratio]="photoRatio"
+>
+
+        @for (piece of pieces; track piece.id; let i = $index) {
+          <div
+  class="puzzle-piece"
+  [class.dragging]="draggedIndex === i"
+  [class.selected]="draggedIndex === i"
+  (click)="selectPiece(i)"
+>
+  <svg
+    class="piece-svg"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+  >
+    <defs>
+      <clipPath [attr.id]="'piece-clip-' + piece.id">
+        <path [attr.d]="getPiecePath(piece)" />
+      </clipPath>
+    </defs>
+
+    <image
+      [attr.href]="selectedImage"
+      [attr.x]="getPieceImageX(piece.correctIndex)"
+[attr.y]="getPieceImageY(piece.correctIndex)"
+      [attr.width]="columns * 100"
+      [attr.height]="rows * 100"
+      preserveAspectRatio="none"
+      [attr.clip-path]="'url(#piece-clip-' + piece.id + ')'"
+    />
+  </svg>
+</div>
+        }
+
+      </div>
+
+      @if (hasWon) {
+        <div class="victory-message">
+          <span class="victory-icon">✦</span>
+          <h2>Bravo !</h2>
+          <p>Tu as reconstitué la photo de Sixteen !</p>
+          <p>
+            Temps : {{ formattedTime }} · Déplacements : {{ moves }}
+          </p>
+
+          <button
+            class="new-game-button"
+            (click)="backToSelection()"
+          >
+            Rejouer
+          </button>
+        </div>
+      }
+
+    </div>
+
+  }
+
+</section>

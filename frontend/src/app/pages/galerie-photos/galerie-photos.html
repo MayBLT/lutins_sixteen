@@ -1,0 +1,130 @@
+<section class="gallery-page">
+  <div class="gallery-container">
+
+    <div class="gallery-heading">
+      <span class="eyebrow">✦ Les souvenirs de Sixteen ✦</span>
+      <h1>Galerie photos</h1>
+      <p>
+        Tous les jolis souvenirs de Sixteen réunis au même endroit.
+        Tu peux ajouter tes propres photos pour les retrouver dans les jeux !
+      </p>
+    </div>
+
+@if (isLoggedIn) {
+  <div class="upload-section">
+    <div class="upload-icon">✧</div>
+    <h2>Ajouter une photo</h2>
+    <p>Choisis une photo depuis ton ordinateur pour l'ajouter à ta galerie.</p>
+
+    <div class="visibility-choice">
+      <label for="photo-visibility">Qui pourra voir cette photo ?</label>
+
+      <select id="photo-visibility" [(ngModel)]="isPublic">
+        <option [ngValue]="false">🔒 Uniquement moi</option>
+        <option [ngValue]="true">🌍 Tout le monde, même les visiteurs</option>
+      </select>
+    </div>
+
+    <label for="photo-input" class="upload-button">
+      {{ isUploading ? 'Envoi en cours...' : 'Choisir une photo' }}
+    </label>
+
+    <input
+      id="photo-input"
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      [disabled]="isUploading"
+      hidden
+    />
+
+    <p class="upload-hint">Formats image acceptés · 5 Mo maximum</p>
+  </div>
+} @else {
+  <div class="login-prompt">
+    <span class="eyebrow">✦ Connecte-toi pour ajouter tes photos ✦</span>
+    <p>
+      Tu dois être connecté pour ajouter tes propres photos à la galerie.
+      Connecte-toi ou crée un compte pour commencer !
+    </p>
+    <a routerLink="/login" class="login-button">Se connecter</a>
+  </div>
+}
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+      <p class="success-message">{{ successMessage }}</p>
+    }
+
+    <div class="photos-section">
+  <div class="photos-heading">
+    <h2>Les photos originales de Sixteen</h2>
+    <span class="photo-count">7 photos</span>
+  </div>
+
+  <div class="photo-grid">
+    @for (photo of initialPhotos; track photo.filename) {
+      <article class="photo-card">
+        <img [src]="photo.filename" [alt]="photo.original_name" />
+
+        <div class="photo-card-footer">
+          <span>{{ photo.original_name }}</span>
+
+
+          <span class="protected-label">✦ Photo d'origine</span>
+        </div>
+      </article>
+    }
+  </div>
+</div>
+
+    <div class="photos-section">
+      <div class="photos-heading">
+        <h2>Photos de la galerie</h2>
+        <span class="photo-count">
+          {{ photos.length }} photo{{ photos.length > 1 ? 's' : '' }}
+        </span>
+      </div>
+
+      @if (isLoading) {
+        <div class="empty-gallery">
+          <p>Chargement de tes photos...</p>
+        </div>
+      } @else if (photos.length === 0) {
+        <div class="empty-gallery">
+          <span>✧</span>
+          <p>Ta galerie est encore vide.</p>
+          <p>Ajoute ta première photo pour commencer !</p>
+        </div>
+      } @else {
+        <div class="photo-grid">
+          @for (photo of photos; track photo.id) {
+            <article class="photo-card">
+              <img
+                [src]="photoUrls[photo.id]"
+                [alt]="photo.original_name"
+              />
+
+              <div class="photo-card-footer">
+                <span>{{ photo.original_name }}</span>
+                @if (isOwner(photo)) {
+                  <button
+                    type="button"
+                    class="delete-button"
+                    (click)="deletePhoto(photo)"
+                    aria-label="Supprimer cette photo"
+                  >
+                    Supprimer
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

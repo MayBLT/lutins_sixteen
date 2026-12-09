@@ -1,0 +1,62 @@
+<section class="login-page">
+  <div class="login-card">
+
+    <span class="login-decoration">✧</span>
+
+    <span class="eyebrow">✦ Bienvenue à nouveau ✦</span>
+
+    <h1>Mon espace</h1>
+
+    <p class="login-description">
+      Connecte-toi pour retrouver ta galerie photos et tes scores.
+    </p>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="ton@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Ton mot de passe"
+          required
+        />
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
+      </button>
+
+    </form>
+
+    <p class="register-link">
+      Pas encore de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </p>
+
+    <a class="back-link" routerLink="/">← Retour à l'accueil</a>
+
+  </div>
+</section>

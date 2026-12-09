@@ -1,0 +1,137 @@
+
+.scores-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 24px;
+  color: #39352f;
+}
+
+.scores-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.subtitle {
+  color: #a88a4a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.scores-header h1 {
+  font-family: Georgia, serif;
+  font-size: 2.7rem;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.description {
+  color: #827b70;
+  font-size: 1rem;
+}
+
+.game-selector {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.game-selector button {
+  padding: 12px 28px;
+  border: 1px solid #d8c9a7;
+  border-radius: 30px;
+  background: #fff;
+  color: #74684f;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.game-selector button:hover {
+  background: #f8f3e8;
+}
+
+.game-selector button.active {
+  background: #b69a60;
+  color: white;
+  border-color: #b69a60;
+}
+
+.scores-table-container {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e8dfce;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(80, 65, 35, 0.06);
+}
+
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.scores-table th {
+  padding: 17px 12px;
+  background: #f6f1e7;
+  color: #827044;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scores-table td {
+  padding: 17px 12px;
+  border-top: 1px solid #eee8dc;
+  font-size: 0.95rem;
+}
+
+.scores-table tbody tr:hover {
+  background: #fcfaf5;
+}
+
+.rank {
+  font-size: 1.3rem !important;
+  font-weight: 700;
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.status-message,
+.error-message {
+  text-align: center;
+  padding: 25px;
+  color: #827b70;
+}
+
+.error-message {
+  color: #a34b4b;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 20px;
+  background: #faf8f3;
+  border: 1px solid #e8dfce;
+  border-radius: 14px;
+}
+
+.empty-state span {
+  font-size: 2.8rem;
+}
+
+.empty-state h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  margin: 15px 0 10px;
+}
+
+.empty-state p {
+  color: #827b70;
+  line-height: 1.6;
+}

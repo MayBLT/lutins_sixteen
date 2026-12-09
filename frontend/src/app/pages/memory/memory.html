@@ -1,0 +1,94 @@
+
+<section class="memory-page">
+
+  <div class="memory-heading">
+    <span class="eyebrow">✧ Un petit jeu pour Sixteen ✧</span>
+    <h1>Le Memory</h1>
+    <p>Retrouve toutes les paires de photos de Sixteen !</p>
+  </div>
+
+  <div class="memory-controls">
+    <div class="difficulty-control">
+      <label for="pair-count">Nombre de paires</label>
+
+      <select
+        id="pair-count"
+        [(ngModel)]="selectedPairs"
+        (change)="startGame()"
+      >
+        @for (number of pairOptions; track number) {
+          <option [value]="number">
+            {{ number }} paires
+          </option>
+        }
+      </select>
+    </div>
+
+    <button class="new-game-button" (click)="startGame()">
+      Nouvelle partie
+    </button>
+  </div>
+
+  <div class="memory-stats">
+    <div class="stat-card">
+      <span class="stat-label">Coups</span>
+      <strong>{{ moves }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Temps</span>
+      <strong>{{ formattedTime }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Paires trouvées</span>
+      <strong>
+        {{ cards.filter(card => card.isMatched).length / 2 }}
+        / {{ selectedPairs }}
+      </strong>
+    </div>
+  </div>
+
+  <div class="memory-grid" [class.large-grid]="selectedPairs > 8">
+
+    @for (card of cards; track card.id) {
+      <button
+        class="memory-card"
+        [class.matched]="card.isMatched"
+        (click)="flipCard(card)"
+        [disabled]="card.isMatched"
+        [attr.aria-label]="card.isFlipped || card.isMatched ? 'Photo de Sixteen' : 'Carte retournée'"
+      >
+        <span class="card-inner" [class.flipped]="card.isFlipped || card.isMatched">
+
+          <span class="card-front">
+            <span class="card-decoration">✧</span>
+            <span class="card-title">Sixteen</span>
+            <span class="card-decoration">✧</span>
+          </span>
+
+          <span class="card-back">
+            <img [src]="card.image" alt="Sixteen" />
+          </span>
+
+        </span>
+      </button>
+    }
+
+  </div>
+
+  @if (hasWon) {
+    <div class="victory-message">
+      <span class="victory-icon">✦</span>
+      <h2>Bravo !</h2>
+      <p>Tu as retrouvé toutes les paires de Sixteen !</p>
+      <p>
+        Temps : {{ formattedTime }} · Coups : {{ moves }}
+      </p>
+      <button class="new-game-button" (click)="startGame()">
+        Rejouer
+      </button>
+    </div>
+  }
+
+</section>

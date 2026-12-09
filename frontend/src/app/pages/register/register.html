@@ -1,0 +1,88 @@
+<section class="register-page">
+  <div class="register-card">
+
+    <span class="register-decoration">✧</span>
+
+    <span class="eyebrow">✦ Rejoins l'aventure ✦</span>
+
+    <h1>Créer un compte</h1>
+
+    <p class="register-description">
+      Crée ton espace pour conserver tes photos et tes scores.
+    </p>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm" novalidate>
+
+      <div class="form-group">
+        <label for="pseudo">Pseudo</label>
+        <input
+          id="pseudo"
+          type="text"
+          name="pseudo"
+          [(ngModel)]="pseudo"
+          placeholder="Ton pseudo"
+          maxlength="50"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="ton@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="8 caractères minimum"
+          minlength="8"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          placeholder="Répète ton mot de passe"
+          required
+        />
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        class="register-button"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Création en cours...' : 'Créer mon compte' }}
+      </button>
+
+    </form>
+
+    <p class="login-link">
+      Déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </p>
+
+    <a class="back-link" routerLink="/">← Retour à l'accueil</a>
+
+  </div>
+</section>
